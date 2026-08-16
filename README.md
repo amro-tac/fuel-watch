@@ -1,11 +1,17 @@
 # Fuel Watch
 
-Reconciles diesel dispensed from a yard pump against the work the trucks
-actually did, and flags the fills the two don't agree on.
+Monitors diesel dispensed from fuel pumps against the work the trucks
+actually performed, and flags the fills the two don't agree on.
 
-Phase 1 runs on manual entry: an attendant logs each fill, a dispatcher
+Phase 1 runs on manual entry: a operator logs each fill, a dispatcher
 logs each trip. The schema and ingestion layer are built so an automated
 pump feed and GPS trips drop in later as configuration, not a rewrite.
+
+<img width="1442" height="902" alt="fuelscreenshot" src="https://github.com/user-attachments/assets/96210925-3682-4430-a7c3-fdf625df6503" />
+<img width="1442" height="902" alt="fuel2screenshot" src="https://github.com/user-attachments/assets/f2099539-ea34-4f34-8b80-e07b24e22af6" />
+<img width="1442" height="902" alt="fuel3screenshot" src="https://github.com/user-attachments/assets/503101a8-61d6-40a6-8884-1cc193fe22e5" />
+
+
 
 ```bash
 docker compose up --build
