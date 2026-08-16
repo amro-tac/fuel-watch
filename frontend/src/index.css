@@ -1,0 +1,164 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Brand — the yard office, not a SaaS dashboard ──────────────
+   Fuel Watch is read standing at a desk beside a diesel pump: a
+   dispatcher wants to know, before the trucks roll out, whether
+   yesterday's diesel bought yesterday's work. The palette comes from
+   that place — asphalt, galvanised steel, weighbridge concrete, and
+   the amber of diesel under the pump lamp.
+
+   Amber is the ONLY accent. It marks the pump lamp, primary actions,
+   and the fuel series in charts. It never decorates. Flag colours are
+   separate and appear exclusively on anomalies, so a splash of red on
+   this screen always means money left the yard. */
+:root {
+  --diesel: #b45309;
+  --diesel-dark: #92400e;
+  --diesel-wash: #fdf4e9;
+  --diesel-ring: rgba(180, 83, 9, 0.18);
+  --asphalt: #16181b;
+  --asphalt-soft: #21252a;
+
+  --text-primary: #14171a;
+  --text-secondary: #4d545a;
+  --text-tertiary: #6b7278;
+  --text-muted: #8b9298;
+  --border: #e2e5e8;
+  --border-strong: #c8ced3;
+
+  --dur-fast: 120ms;
+  --dur-base: 180ms;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* ── Data-viz tokens ────────────────────────────────────────────
+   Series 1 is the diesel amber — fuel is always the amber thing.
+   Slots 2 and 3 are blue and aqua; the three were validated together
+   on white for all-pairs CVD separation, so any two can appear in one
+   chart without depending on hue alone. Aqua sits under 3:1 against
+   the surface, so wherever it carries a value it also carries a
+   direct label.
+
+   Flag colours are a separate, reserved set. They never appear as a
+   series, and they always ship with a word beside them. */
+:root {
+  --viz-surface: #ffffff;
+  --viz-page: #f4f5f6;
+  --viz-ink: var(--text-primary);
+  --viz-ink-secondary: var(--text-secondary);
+  --viz-ink-muted: var(--text-muted);
+  --viz-grid: #e8eaec;
+  --viz-baseline: #c8ced3;
+
+  --series-1: #b45309;
+  --series-2: #2a78d6;
+  --series-3: #1baf7a;
+
+  --flag-ok: #0ca30c;
+  --flag-review: #ec835a;
+  --flag-review-wash: #fdf1ec;
+  --flag-investigate: #d03b3b;
+  --flag-investigate-wash: #fceded;
+}
+
+* {
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background: var(--viz-page);
+  color: var(--viz-ink);
+  font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+  font-size: 14px;
+}
+
+h1, h2, h3 {
+  text-wrap: balance;
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Motion — entrances only; nothing the eye has to wait for ─── */
+@keyframes backdrop-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes modal-in {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes row-in {
+  from { opacity: 0; transform: translateY(3px); }
+  to { opacity: 1; transform: none; }
+}
+.animate-backdrop-in { animation: backdrop-in var(--dur-base) var(--ease-out); }
+.animate-modal-in { animation: modal-in var(--dur-base) var(--ease-out); }
+.animate-row-in { animation: row-in var(--dur-base) var(--ease-out) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-modal-in,
+  .animate-row-in,
+  .animate-backdrop-in {
+    animation: none;
+  }
+}
+
+/* Pump pilot lamp — the yard's own signal, borrowed literally. Amber
+   and ringed when the pump feed is live and every litre is machine
+   measured; dark and unringed while fills are typed in by hand. The
+   app never lets you forget which kind of number you're reading. */
+.pilot-lamp {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex: none;
+}
+.pilot-lamp--live {
+  background: var(--diesel);
+  box-shadow: 0 0 0 3px var(--diesel-ring);
+}
+.pilot-lamp--manual {
+  background: #4d545a;
+}
+
+/* ── Print — the driver scorecard is meant to be handed over ─────
+   A record someone can hold changes the conversation: both people
+   read the same page instead of one reciting numbers off a screen
+   the other can't see. Chrome, navigation and colour blocks come
+   off; the figures and the reasoning stay. */
+@media print {
+  aside,
+  header.sticky,
+  .print\:hidden {
+    display: none !important;
+  }
+
+  body {
+    background: #fff;
+    font-size: 11pt;
+  }
+
+  main {
+    padding: 0 !important;
+  }
+
+  section,
+  table {
+    break-inside: avoid;
+  }
+
+  /* Keep tinted callouts legible on a mono office printer. */
+  [class*="bg-[var(--diesel-wash)]"] {
+    background: #fff !important;
+    border: 1px solid #ccc !important;
+  }
+
+  a[href]::after {
+    content: "";
+  }
+}

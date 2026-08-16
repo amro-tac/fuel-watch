@@ -1,0 +1,20 @@
+# Dependencies and build output
+node_modules/
+dist/
+.venv/
+__pycache__/
+*.pyc
+
+# Secrets and local state — .env holds SECRET_KEY and PUMP_INGEST_SECRET
+.env
+*.db
+
+# Photos of truck dashboards uploaded at the pump. Operational data
+# about real vehicles and, in the frame, sometimes real people.
+backend/uploads/
+
+# Written by seed.py, with dates relative to the run — committing it
+# would churn on every seed and go stale in between.
+backend/samples/
+
+.DS_Store
